@@ -162,7 +162,8 @@ def sftp_get_files(
                 f"-o ProxyCommand={proxy_command}",
                 "-P",
                 f"{port}",
-                f"{user}@{host_ip}:{server_dir}/* {local_dir}",
+                f"{user}@{host_ip}:{server_dir}/*",
+                f"{local_dir}",
             ] if proxy_command != "" else
             [
                 "sftp",
@@ -170,7 +171,8 @@ def sftp_get_files(
                 f"{identity_file}",
                 "-P",
                 f"{port}",
-                f"{user}@{host_ip}:{server_dir}/* {local_dir}",
+                f"{user}@{host_ip}:{server_dir}/*",
+                f"{local_dir}",
             ],
             check=True,
         )
